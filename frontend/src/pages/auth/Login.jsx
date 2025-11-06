@@ -1,5 +1,4 @@
 import React, { useState, useContext } from "react";
-import { motion } from "framer-motion";
 import { authLogin } from "../../api/userAPI";
 import { AuthContext } from "../../context/AuthContext";
 import toast from "react-hot-toast";
@@ -33,63 +32,57 @@ export default function Login() {
     <div
       className="min-h-screen w-screen flex items-center justify-center 
                  bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 
-                 bg-fixed bg-cover bg-center overflow-hidden"
+                 bg-fixed bg-cover bg-center px-4"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="w-full max-w-md bg-white/90 backdrop-blur-lg p-8 rounded-2xl shadow-2xl"
-      >
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
-          Welcome Back
+      <div className="w-full max-w-md bg-white/95 backdrop-blur-lg p-10 rounded-3xl shadow-2xl border border-gray-100">
+        <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-8">
+          Welcome Back 
         </h2>
 
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-5">
           <div>
-            <label className="block text-gray-700 mb-1">Email</label>
+            <label className="block text-gray-700 mb-2 font-medium">Email</label>
             <input
               name="email"
               type="email"
               value={form.email}
               onChange={handle}
               placeholder="Enter your email"
-              className="w-full p-3 border border-gray-300 rounded-lg 
+              className="w-full p-3 border border-gray-300 rounded-xl 
                          focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 
-                         transition-all"
+                         transition-all outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1">Password</label>
+            <label className="block text-gray-700 mb-2 font-medium">Password</label>
             <input
               name="password"
               type="password"
               value={form.password}
               onChange={handle}
               placeholder="Enter your password"
-              className="w-full p-3 border border-gray-300 rounded-lg 
-                         focus:ring-2 focus:ring-purple-500 focus:border-purple-500 
-                         transition-all"
+              className="w-full p-3 border border-gray-300 rounded-xl 
+                         focus:ring-2 focus:ring-pink-500 focus:border-pink-500 
+                         transition-all outline-none"
               required
             />
           </div>
 
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.03 }}
+          <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-indigo-600 to-pink-500 
-                       text-white py-3 rounded-lg font-semibold 
-                       shadow-lg hover:shadow-xl transition-all"
+            className={`w-full py-3 rounded-xl font-semibold text-white 
+                       bg-gradient-to-r from-indigo-600 to-pink-500 
+                       shadow-md hover:shadow-xl transition-all 
+                       ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
           >
             {loading ? "Logging in..." : "Login"}
-          </motion.button>
+          </button>
         </form>
 
-        <div className="text-sm text-gray-700 mt-5 text-center">
+        <div className="text-sm text-gray-700 mt-6 text-center">
           Don't have an account?{" "}
           <a
             href="/register"
@@ -98,7 +91,7 @@ export default function Login() {
             Register
           </a>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

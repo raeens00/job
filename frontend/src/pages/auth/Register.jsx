@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { authRegister } from "../../api/userAPI";
 import toast from "react-hot-toast";
 
@@ -20,9 +19,11 @@ export default function Register() {
     try {
       const { data } = await authRegister(form);
       if (data.success) {
-        toast.success("Registered successfully  Please login.");
+        toast.success("Registered successfully Please login.");
         window.location.href = "/login";
-      } else toast.error(data.message || "Registration failed");
+      } else {
+        toast.error(data.message || "Registration failed");
+      }
     } catch (err) {
       toast.error(err?.response?.data?.message || err.message || "Error");
     } finally {
@@ -31,90 +32,98 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-400 via-cyan-500 to-sky-600 px-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-md bg-white/90 backdrop-blur-lg p-8 rounded-2xl shadow-2xl"
-      >
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+      <div className="w-full max-w-md bg-white p-10 rounded-3xl shadow-2xl border border-gray-100">
+        <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-8">
           Create Your Account 
         </h2>
 
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-5">
           <div>
-            <label className="block text-gray-700 mb-1">Full Name</label>
+            <label className="block text-gray-700 mb-2 font-medium">
+              Full Name
+            </label>
             <input
               name="name"
               value={form.name}
               onChange={handle}
               placeholder="Enter your full name"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all"
+              className="w-full p-3 border border-gray-300 rounded-xl 
+                         focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 
+                         transition-all outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1">Email</label>
+            <label className="block text-gray-700 mb-2 font-medium">Email</label>
             <input
               name="email"
               type="email"
               value={form.email}
               onChange={handle}
               placeholder="Enter your email"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+              className="w-full p-3 border border-gray-300 rounded-xl 
+                         focus:ring-2 focus:ring-pink-500 focus:border-pink-500 
+                         transition-all outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1">Password</label>
+            <label className="block text-gray-700 mb-2 font-medium">
+              Password
+            </label>
             <input
               name="password"
               type="password"
               value={form.password}
               onChange={handle}
               placeholder="Enter your password"
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all"
+              className="w-full p-3 border border-gray-300 rounded-xl 
+                         focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400 
+                         transition-all outline-none"
               required
             />
           </div>
 
           <div>
-            <label className="block text-gray-700 mb-1">Role</label>
+            <label className="block text-gray-700 mb-2 font-medium">Role</label>
             <select
               name="role"
               value={form.role}
               onChange={handle}
-              className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-400 focus:border-teal-400 transition-all"
+              className="w-full p-3 border border-gray-300 rounded-xl 
+                         focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 
+                         transition-all outline-none"
             >
               <option value="candidate">Candidate</option>
               <option value="recruiter">Recruiter</option>
             </select>
           </div>
 
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.03 }}
+          <button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-teal-500 to-sky-600 text-white py-3 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all"
+            className={`w-full py-3 rounded-xl font-semibold text-white 
+                        bg-indigo-600 hover:bg-indigo-700 shadow-md 
+                        hover:shadow-xl transition-all 
+                        ${loading ? "opacity-70 cursor-not-allowed" : ""}`}
           >
-            {loading ? "loading..." : "Register"}
-          </motion.button>
+            {loading ? "Registering..." : "Register"}
+          </button>
         </form>
 
-        <div className="text-sm text-gray-700 mt-5 text-center">
+        <div className="text-sm text-gray-700 mt-6 text-center">
           Already have an account?{" "}
           <a
             href="/login"
-            className="text-teal-600 font-semibold hover:underline"
+            className="text-indigo-600 font-semibold hover:underline"
           >
             Login
           </a>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

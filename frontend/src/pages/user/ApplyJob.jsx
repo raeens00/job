@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import api from "../../api/axiosInstance";
 import { toast } from "react-hot-toast";
 
@@ -63,12 +62,7 @@ export default function ApplyJob() {
                  bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 
                  bg-fixed bg-cover bg-center overflow-hidden px-4"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-xl bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-2xl"
-      >
+      <div className="w-full max-w-xl bg-white/90 backdrop-blur-xl p-8 rounded-2xl shadow-2xl">
         <h2 className="text-3xl font-bold text-center text-gray-800 mb-6">
           Apply for this Job
         </h2>
@@ -149,9 +143,7 @@ export default function ApplyJob() {
             />
           </div>
 
-          <motion.button
-            whileTap={{ scale: 0.97 }}
-            whileHover={{ scale: 1.03 }}
+          <button
             type="submit"
             disabled={loading}
             className="w-full bg-gradient-to-r from-indigo-600 to-pink-500 
@@ -159,9 +151,9 @@ export default function ApplyJob() {
                        shadow-lg hover:shadow-xl transition-all"
           >
             {loading ? "Submitting..." : "Submit Application"}
-          </motion.button>
+          </button>
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 }
